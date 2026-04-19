@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+    background:black;
+}
+
+/* SECTION BASE */
+section{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+
+    opacity:0;
+    transform:scale(0.96) translateY(40px);
+    filter:blur(8px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.22,1,0.36,1),
+        filter 1.2s ease;
+}
+
+/* ACTIVE SCENE */
+section.active{
+    opacity:1;
+    transform:scale(1) translateY(0);
+    filter:blur(0);
+}
+
+/* PAGE 1 (BOUQUET) */
+.page1{
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946') center/cover;
+    color:white;
+}
+.page1 h1{
+    font-family:'Great Vibes';
+    font-size:52px;
+}
+.page1 p{
+    max-width:500px;
+    font-size:18px;
+}
+
+/* PAGE 2 */
+.page2{
+    background:#fff0f5;
+}
+.page2 img{
+    width:260px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.text{
+    max-width:650px;
+    margin-top:20px;
+    font-family:'Playfair Display';
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* PAGE 3 */
+.page3{
+    background:#f0f8ff;
+    font-size:26px;
+}
+
+/* PAGE 4 (LETTER) */
+.page4{
+    background:#f5e6d3;
+}
+.envelope{
+    background:#c19a6b;
+    padding:20px;
+    cursor:pointer;
+    border-radius:6px;
+}
+.letter{
+    display:none;
+    background:#fff8dc;
+    padding:25px;
+    margin-top:20px;
+    border:2px solid #8b5a2b;
+    font-family:'Playfair Display';
+    max-width:600px;
+}
+
+/* PAGE 5 */
+.page5{
+    background:#ffe4e1;
+    font-family:'Great Vibes';
+    font-size:40px;
+}
+.cake{
+    font-size:80px;
+    cursor:pointer;
+}
+
+/* PAGE 6 */
+.page6{
+    background:#f0fff0;
+    font-family:'Playfair Display';
+    font-size:22px;
+    max-width:700px;
+}
+
+/* PAGE 7 */
+.page7{
+    background:black;
+    color:white;
+    font-family:'Great Vibes';
+    font-size:42px;
+}
+
+/* BUTTON (optional music hint) */
+.tapHint{
+    font-size:14px;
+    opacity:0.8;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="page1" onclick="playMusic()">
+<h1>🌹 A Bouquet For The Most Beautiful Girl 🌹</h1>
+<p>
+Not a single flower here can match your beauty,  
+yet together they try to express what words cannot.  
+<br><br>
+This isn’t just a page… it’s a small world made only for you.
+</p>
+<div class="tapHint">(tap to begin)</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page2">
+<img src="bunny.jpg">
+<div class="text">
+<p>
+Fourteen months with you…  
+and still, it feels like I’m discovering something new every day.  
+<br><br>
+You didn’t just enter my life — you changed its meaning.  
+Your smile became my calm, your voice became my comfort,  
+and your presence became something I never want to lose.  
+<br><br>
+What we share is rare. Not loud, not temporary —  
+but deep, steady, and real.
+</p>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page3">
+<h2>Countdown to Your Day 🎂</h2>
+<p id="countdown"></p>
+<p style="font-size:16px;">Every second brings your moment closer</p>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page4">
+<div class="envelope" onclick="openLetter()">💌 Open Letter</div>
+<div class="letter" id="letter">
+<p>
+My Dearest,  
+<br><br>
+If beauty had a form, it would be you.  
+If peace had a voice, it would sound like you.  
+<br><br>
+You are not just someone I love —  
+you are someone I deeply admire, respect, and cherish.  
+<br><br>
+Like letters written in another era,  
+this love is not rushed… it is timeless.  
+<br><br>
+And no matter how far time goes,  
+my feelings for you will only grow stronger.
+</p>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page5">
+🎂 Advance Happy Birthday My Love 🎂
+<div class="cake" onclick="wish()">🎂</div>
+<p id="wish"></p>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page6">
+<p>
+No matter what changes around us,  
+no matter where life takes us,  
+there is one thing that will never change —  
+my decision to stay with you.  
+<br><br>
+You are not just a chapter in my life,  
+you are the reason the story exists at all.  
+<br><br>
+And I will choose you… again and again… without hesitation.
+</p>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page7">
+Forever. Always. ❤️
+     --MANOJ KUMAR
+</section>
+
+<script>
+
+/* MUSIC */
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* COUNTDOWN */
+const bday=new Date("April 25, 2026 00:00:00").getTime();
+setInterval(()=>{
+    let now=new Date().getTime();
+    let gap=bday-now;
+
+    let d=Math.floor(gap/(1000*60*60*24));
+    let h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+    let m=Math.floor((gap%(1000*60*60))/(1000*60));
+    let s=Math.floor((gap%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+    d+" days "+h+" hrs "+m+" mins "+s+" sec";
+},1000);
+
+/* LETTER */
+function openLetter(){
+    document.getElementById("letter").style.display="block";
+}
+
+/* CAKE */
+function wish(){
+    document.getElementById("wish").innerHTML =
+    "Make a wish… may every dream you have come true ❤️";
+}
+
+/* CINEMATIC SCROLL TRANSITION */
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+        } else {
+            entry.target.classList.remove("active");
+        }
+    });
+},{
+    threshold:0.6
+});
+
+sections.forEach(sec=>{
+    observer.observe(sec);
+});
+
+</script>
+
+</body>
+</html>
